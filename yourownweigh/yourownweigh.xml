@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>yourownweigh</Name>
+  <Repository>ghcr.io/tomanthony/yourownweigh:latest</Repository>
+  <Registry>https://github.com/TomAnthony/YourOwnWeigh/pkgs/container/yourownweigh</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/TomAnthony/YourOwnWeigh/issues</Support>
+  <Project>https://github.com/TomAnthony/YourOwnWeigh</Project>
+  <ReadMe>https://github.com/TomAnthony/YourOwnWeigh/blob/main/docker/README.md</ReadMe>
+  <Overview>Sync supported Withings scales over Wi-Fi to your own Unraid server. YourOwnWeigh (YOW) stores readings in SQLite and provides a household dashboard and a sync API. No separate database or cloud hosting is required.
+
+**Before installing**
+Check the exact model code and firmware in the upstream compatibility table. This template installs the upstream server only, not experimental pull requests. Stock Wi-Fi sync requires a firmware change to use YOW. Flashing can disable your scale; review recovery options first. The separate Bluetooth bridge runs on a nearby computer during setup, not on Unraid.
+
+**Setup**
+1. Create a dedicated appdata directory writable by UID 1000, GID 1000. For the default path, run: install -d -m 700 -o 1000 -g 1000 /mnt/user/appdata/yourownweigh
+2. Set HTTPS origin to your own URL, for example https://scale.example.com without a trailing slash. Set WebUI in Advanced View to the same URL for a dashboard shortcut.
+3. Point local DNS at your HTTPS reverse proxy. Forward port 443 to the HTTP backend on the mapped port, preserving Host, X-Forwarded-Proto, X-Forwarded-For and WebSocket upgrades. Restrict backend access to the proxy. Do not forward the backend port to the internet.
+4. Open your HTTPS origin, use the initial token from the container log and set an admin password. Keep logs and appdata private. Follow the project guide to pair the bridge.
+
+**Troubleshooting**
+Use the hostname, not the server IP, to open the dashboard. If the scale fails TLS negotiation, try a small ECDSA P-256 certificate chain. HTTP-only models require a separate LAN-only port 80 route as described in the Docker guide.</Overview>
+  <Category>HomeAutomation: Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/yourownweigh/yourownweigh.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/yourownweigh.png</Icon>
+  <Requires>Compatible scale, HTTPS reverse proxy, local DNS and a Bluetooth computer for initial setup. Prepare appdata permissions before first start.</Requires>
+  <Changes>
+### 2026-12-12
+- Initial server template with persistent storage, reverse proxy setup and Bluetooth bridge guidance.
+  </Changes>
+  <Config Name="HTTPS origin" Target="YOW_PUBLIC_ORIGIN" Default="" Mode="" Description="Required: your dashboard origin including https://, with no path or trailing slash. The proxy must preserve this hostname." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Proxy backend" Target="8080" Default="18095" Mode="tcp" Description="Plain HTTP backend for your reverse proxy, not the dashboard URL." Type="Port" Display="always" Required="true" Mask="false">18095</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/yourownweigh" Mode="rw" Description="Private SQLite database and first-run token. Must be writable by UID and GID 1000." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/yourownweigh</Config>
+</Container>
