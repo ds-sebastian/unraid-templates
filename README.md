@@ -19,6 +19,7 @@ Install them from the **Apps** tab in Unraid by searching for the app name. Each
 - <img src="icons/rReadingGlasses.png" width="24" height="24" alt=""> [rreading-glasses](rreading-glasses/rreading-glasses.xml): `blampe/rreading-glasses:latest` · [project](https://github.com/blampe/rreading-glasses)
 - <img src="icons/voice-incubator.png" width="24" height="24" alt=""> [voice-incubator](voice-incubator/voice-incubator.xml): `ghcr.io/ohf-voice/voice-incubator:latest` · [project](https://github.com/OHF-Voice/voice-incubator)
 - <img src="icons/wyoming-whisper.png" width="24" height="24" alt=""> [wyoming-whisper](wyoming-whisper/wyoming-whisper.xml): `rhasspy/wyoming-whisper:latest` · [project](https://github.com/OHF-Voice/wyoming-faster-whisper)
+- <img src="icons/yourownweigh.png" width="24" height="24" alt=""> [YourOwnWeigh](yourownweigh/yourownweigh.xml): `ghcr.io/tomanthony/yourownweigh:latest` · [project](https://github.com/TomAnthony/YourOwnWeigh) · [Docker setup](https://github.com/TomAnthony/YourOwnWeigh/blob/main/docker/README.md)
 
 ## Notes
 
