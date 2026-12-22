@@ -42,7 +42,7 @@ Unraid resets these at reboot and when DHCP renews the interface, so put them in
 
 Add the **OpenThread Border Router** integration with URL `http://YOUR-SERVER-IP:8081`, then the **Thread** integration. Under Settings &gt; Devices &gt; Thread, form a network or make this the preferred network and send the credentials to your phone for Matter commissioning. Phones and Home Assistant must be able to route IPv6 to your LAN.
 
-**Image tag:** `stable` is the monthly release (vYYYY.MM.0). `latest` is rebuilt on every commit and can break, so use it only to test a fix. Pin a version (e.g. `openthread/border-router:v2026.11.0`) if you want to control upgrades.
+**Image tag:** `stable` is the monthly release (vYYYY.MM.0). `latest` is rebuilt on every commit and can break, so use it only to test a fix. Pin a version (e.g. `openthread/border-router:v2026.12.0`) if you want to control upgrades.
 
 **Security:** the REST API (port 8081) and web UI have no authentication and can change or read the Thread network key. Keep them on your LAN; set OT_REST_LISTEN_ADDR to 127.0.0.1 if Home Assistant also runs in host network mode on this server.
 
@@ -60,6 +60,8 @@ Docs: https://openthread.io/guides/border-router/docker · Home Assistant: https
   <Requires>A Thread USB radio flashed with OpenThread RCP firmware
 Unraid IPv6 enabled and the host sysctls from the Overview applied</Requires>
   <Changes>
+### 2026-12-21
+- Updated example pinned image tag to v2026.12.0
 ### 2026-11-22
 - Initial release
   </Changes>

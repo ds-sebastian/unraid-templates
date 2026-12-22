@@ -42,7 +42,7 @@ Docs: https://github.com/ownbee/hass-otbr-docker#readme · Home Assistant: https
   <ExtraSearchTerms>thread otbr matter border router openthread home assistant skyconnect zbt-1 rcp ipv6</ExtraSearchTerms>
   <WebUI>http://[IP]:7586/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/OpenThreadBorderRouter-HA/OpenThreadBorderRouter-HA.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/otbr-icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/otbr-ha-icon.png</Icon>
   <ExtraParams>--cap-add=NET_ADMIN --cap-add=SYS_ADMIN --stop-timeout=30</ExtraParams>
   <PostArgs></PostArgs>
   <CPUset/>
@@ -51,6 +51,9 @@ Docs: https://github.com/ownbee/hass-otbr-docker#readme · Home Assistant: https
   <Requires>A Thread USB radio with OpenThread RCP firmware
 Unraid IPv6 enabled and the host sysctls from the Overview applied</Requires>
   <Changes>
+### 2026-12-21
+- Switched icon to otbr-ha-icon.png to visually distinguish from OpenThread-Border-Router
+- Added optional TREL_IF variable (v0.5.0+)
 ### 2026-11-22
 - Removed --sysctl flags: Docker refuses network sysctls with host networking, so the container could not start. Host settings are documented in the Overview instead
 - Added OTBR_WEB (the web UI never started without it), web UI interface, network radio and Thread beta options
@@ -66,6 +69,7 @@ Unraid IPv6 enabled and the host sysctls from the Overview applied</Requires>
   <Config Name="Baud Rate" Target="BAUDRATE" Default="460800" Mode="" Description="Serial speed of the RCP firmware. Home Assistant ZBT-1/SkyConnect/ZBT-2 firmware: 460800." Type="Variable" Display="always" Required="true" Mask="false">460800</Config>
   <Config Name="Flow Control" Target="FLOW_CONTROL" Default="1|0" Mode="" Description="1 = hardware flow control (Home Assistant firmware). 0 for radios without it." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
   <Config Name="Backbone Interface" Target="BACKBONE_IF" Default="br0" Mode="" Description="Host LAN interface Thread is routed to (br0, eth0, bond0 or a VLAN like br0.3)." Type="Variable" Display="always" Required="true" Mask="false">br0</Config>
+  <Config Name="TREL Interface" Target="TREL_IF" Default="" Mode="" Description="Optional Thread Radio Encapsulation Link interface (defaults to BACKBONE_IF)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Web UI" Target="OTBR_WEB" Default="1|0" Mode="" Description="1 starts the OTBR web UI. The image only starts it when this variable is set." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
   <Config Name="Web UI Port" Target="OTBR_WEB_PORT" Default="7586" Mode="" Description="OTBR web UI port. Avoid 80 (Unraid) and 8080. If you change it, update the WebUI link in Advanced View too." Type="Variable" Display="always" Required="false" Mask="false">7586</Config>
   <Config Name="Web UI Interface" Target="OTBR_WEB_INTERFACE" Default="" Mode="" Description="Address the web UI listens on, e.g. 127.0.0.1 for local only. Empty = all addresses." Type="Variable" Display="advanced" Required="false" Mask="false"/>

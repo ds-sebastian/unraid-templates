@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>LibreChat</Name>
-  <Repository>ghcr.io/danny-avila/librechat:latest</Repository>
-  <Registry>https://github.com/users/danny-avila/packages/container/package/librechat</Registry>
+  <Repository>ghcr.io/librechat-ai/librechat:latest</Repository>
+  <Registry>https://github.com/LibreChat-AI/LibreChat/pkgs/container/librechat</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -35,7 +35,7 @@
   <WebUI>http://[IP]:[PORT:3080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/librechat/librechat.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/LibreChat.png</Icon>
-  <ExtraParams>--add-host=host.docker.internal:host-gateway</ExtraParams>
+  <ExtraParams>--add-host=host.docker.internal:host-gateway --stop-timeout=75</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DonateText/>
@@ -43,6 +43,10 @@
   <Requires>MongoDB container
 Optional: Meilisearch (conversation search), LibreChat RAG API + pgvector (file chat)</Requires>
   <Changes>
+### 2026-12-21
+- Switched image to ghcr.io/librechat-ai/librechat:latest (the old danny-avila package is stale) and updated Registry link
+- Added --stop-timeout=75 to match upstream stream-draining shutdown budget
+- Defaulted TRUST_PROXY to 0 for direct LAN access (set to 1 behind a reverse proxy)
 ### 2026-11-22
 - Fixed the broken icon and the missing template URL
 - Added the uploads, data and skills folders that current releases use
@@ -101,7 +105,7 @@ Optional: Meilisearch (conversation search), LibreChat RAG API + pgvector (file 
   <Config Name="Email Password" Target="EMAIL_PASSWORD" Default="" Mode="" Description="SMTP password." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Email From" Target="EMAIL_FROM" Default="" Mode="" Description="Sender address, e.g. noreply@example.com" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Email From Name" Target="EMAIL_FROM_NAME" Default="LibreChat" Mode="" Description="Sender name." Type="Variable" Display="advanced" Required="false" Mask="false">LibreChat</Config>
-  <Config Name="Trust Proxy" Target="TRUST_PROXY" Default="1" Mode="" Description="Number of reverse proxies in front of LibreChat (for correct client IPs and rate limits)." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Trust Proxy" Target="TRUST_PROXY" Default="0" Mode="" Description="Number of reverse proxies in front of LibreChat (0 for direct LAN access; set to 1 or your proxy hop count behind a reverse proxy for correct client IPs and rate limits)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
   <Config Name="No Index" Target="NO_INDEX" Default="true|false" Mode="" Description="Ask search engines not to index the site." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="App Title" Target="APP_TITLE" Default="LibreChat" Mode="" Description="Name shown in the browser tab and UI." Type="Variable" Display="advanced" Required="false" Mask="false">LibreChat</Config>
   <Config Name="Debug Logging" Target="DEBUG_LOGGING" Default="false|true" Mode="" Description="Write debug log files to the Logs folder." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>

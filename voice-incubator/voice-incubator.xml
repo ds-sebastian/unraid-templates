@@ -26,7 +26,7 @@ Every setting except the Home Assistant URL/token is a command-line flag in Post
 
 **Notes**
 
-- Host networking is needed for mDNS satellite discovery. In bridge mode, add the ports and pin a satellite with `--host`.
+- Host networking is needed for mDNS satellite discovery. In bridge mode, add the ports and either pin one satellite with `--host` or add multiple satellites under **Satellites by address** in the Settings UI.
 - **Security:** the WebUI and Wyoming port have no authentication, and the WebUI can run actions in Home Assistant with the admin token. Keep it on a trusted LAN/VLAN and never expose it to the internet. To keep the WebUI local only, add `--http-host 127.0.0.1` to Post Arguments.
 - Storage: about 1 GB; optional wake-word training adds about 4 GB. CPU only.
 
@@ -44,6 +44,8 @@ Guide: https://github.com/OHF-Voice/integration-voice-incubator/blob/main/GUIDE.
   <Requires>Home Assistant 2025.10 or newer with an admin long-lived access token
 The Voice Incubator integration (HACS custom repository)</Requires>
   <Changes>
+### 2026-12-21
+- Noted Satellites by address in Settings UI alongside --host for non-mDNS/bridge setups
 ### 2026-11-22
 - Initial release
   </Changes>

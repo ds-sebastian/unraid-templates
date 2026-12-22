@@ -22,13 +22,22 @@ Check the exact model code and firmware in the upstream compatibility table. Thi
 4. Open your HTTPS origin, use the initial token from the container log and set an admin password. Keep logs and appdata private. Follow the project guide to pair the bridge.
 
 **Troubleshooting**
-Use the hostname, not the server IP, to open the dashboard. If the scale fails TLS negotiation, try a small ECDSA P-256 certificate chain. HTTP-only models require a separate LAN-only port 80 route as described in the Docker guide.</Overview>
+Use the hostname, not the server IP, to open the dashboard. If the scale fails TLS negotiation, try a small ECDSA P-256 certificate chain. HTTP-only models require a separate LAN-only port 80 route as described in the Docker guide.
+
+**Notes**
+- On Unraid, putting this container on the same custom Docker bridge network as your reverse proxy lets the proxy reach `yourownweigh:8080` directly without exposing the backend port on the host.
+- Image tags: `latest` tracks stable releases; `edge` follows `main`.
+- Home Assistant users: see the community `yow-ha` integration (https://github.com/MatzeKitt/yow-ha).</Overview>
   <Category>HomeAutomation: Tools:</Category>
+  <ExtraSearchTerms>withings scale weight body smart cardio body+ health bluetooth sqlite</ExtraSearchTerms>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/yourownweigh/yourownweigh.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/yourownweigh.png</Icon>
   <Requires>Compatible scale, HTTPS reverse proxy, local DNS and a Bluetooth computer for initial setup. Prepare appdata permissions before first start.</Requires>
   <Changes>
+### 2026-12-21
+- Added ExtraSearchTerms for CA discoverability
+- Documented custom Docker network proxy setup, latest vs edge image tags and the yow-ha Home Assistant integration
 ### 2026-12-12
 - Initial server template with persistent storage, reverse proxy setup and Bluetooth bridge guidance.
   </Changes>

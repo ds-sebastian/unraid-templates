@@ -34,7 +34,7 @@ Kanidm only speaks HTTPS, even behind a reverse proxy, and will not start withou
 
 **Optional settings:** every option can be set with a `KANIDM_*` variable or in `/data/server.toml` (variables win). Enable LDAPS by adding the variable `KANIDM_LDAPBINDADDRESS` = `0.0.0.0:3636` (the LDAPS port is already mapped). Reference: https://github.com/kanidm/kanidm/blob/master/examples/server_container.toml
 
-**Updates:** Kanidm only supports upgrading one minor version at a time (1.11 to 1.12 to 1.13). If you update rarely, pin the tag (e.g. `kanidm/server:1.12.1`) and step through each release. Run `docker exec -it kanidm kanidmd domain upgrade-check` before upgrading. Online backups are written daily to /data/backups.
+**Updates:** Kanidm only supports upgrading one minor version at a time (1.11 to 1.12 to 1.13). If you update rarely, pin the tag (e.g. `kanidm/server:1.12.4`) and step through each release. Run `docker exec -it kanidm kanidmd domain upgrade-check` before upgrading. Online backups are written daily to /data/backups.
 
 **Hardening:** the image runs as root by default. To use a dedicated user, add `--user 4389:4389` (any free UID) to Extra Parameters and `chown -R 4389:4389 /mnt/user/appdata/kanidm` first (see the security hardening chapter).</Overview>
   <Category>Security: Network:Other Tools:System</Category>
@@ -49,6 +49,8 @@ Kanidm only speaks HTTPS, even behind a reverse proxy, and will not start withou
   <DonateLink/>
   <Requires>A domain name with an HTTPS certificate (or a self-signed one generated with kanidmd cert-generate, see Overview)</Requires>
   <Changes>
+### 2026-12-21
+- Updated example pinned image tag to 1.12.4
 ### 2026-11-22
 - Initial release
   </Changes>
