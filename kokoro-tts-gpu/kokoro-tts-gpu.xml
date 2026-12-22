@@ -31,13 +31,15 @@ Install the **OpenAI TTS** integration from HACS (https://github.com/sfortis/ope
   <WebUI>http://[IP]:[PORT:8880]/web</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/kokoro-tts-gpu/kokoro-tts-gpu.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/kokoro-icon.png</Icon>
-  <ExtraParams>--runtime=nvidia --restart=unless-stopped</ExtraParams>
+  <ExtraParams>--runtime=nvidia</ExtraParams>
   <PostArgs></PostArgs>
   <CPUset/>
   <DonateText/>
   <DonateLink/>
   <Requires>Nvidia Driver plugin and an NVIDIA GPU (use the cpu image otherwise)</Requires>
   <Changes>
+### 2026-12-21
+- Removed --restart=unless-stopped so Unraid's Docker Autostart toggle controls startup consistently
 ### 2026-11-22
 - Fixed the device variable: upstream reads DEVICE_TYPE (cuda/cpu); DEVICE=gpu was ignored
 - Added API keys, default voice, idle unload, CORS, workers and log level variables

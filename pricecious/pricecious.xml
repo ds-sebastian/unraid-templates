@@ -10,30 +10,32 @@
   <Support>https://github.com/ds-sebastian/pricecious/issues</Support>
   <Project>https://github.com/ds-sebastian/pricecious</Project>
   <ReadMe>https://github.com/ds-sebastian/pricecious/blob/main/README.md</ReadMe>
-  <Overview>Pricecious is a self-hosted, AI-powered price tracker. It opens each product page in a headless browser (Browserless), takes a screenshot and asks a vision model (Ollama, OpenAI, Anthropic, Gemini or OpenRouter) for the price and stock status, so it keeps working on pages where CSS selectors break.
+  <Overview>Pricecious is a self-hosted price tracker with a multi-tier extraction pipeline: it tries fast HTTP structured data extraction first (JSON-LD, OpenGraph, Microdata, CSS selectors with conditional ETag/Last-Modified requests), then falls back to a headless browser (Browserless CDP) and a Vision AI model (Ollama, OpenAI, Anthropic, Gemini or OpenRouter) when a page needs JavaScript rendering or visual reading.
 
 **Features**
 
-- Price and stock history with a screenshot of every check
+- Price and stock history with WebP screenshots for browser/vision checks
 - Lowest-price and sale badges, target prices and a "Deals" filter
-- Tag-based compare charts and optional Prophet price forecasts
+- Product Groups for multi-store comparisons with live daily FX currency normalization
+- Built-in pure-Python damped Holt trend forecasting and sale analytics (median, typical sale price, drop probability)
 - Bookmarklet to add the product page you are looking at
 - Notifications through Apprise (Discord, Telegram, ntfy, email, Pushover and many more) when prices drop, hit your target or items come back in stock
 
 **Before you install**
 
-1. A PostgreSQL database (any recent version, e.g. the official postgres container). Create an empty database such as `pricewatch`.
-2. A Browserless container, e.g. `ghcr.io/browserless/chromium` (or the older `browserless/chrome`), reachable from this container on port 3000.
-3. A vision model: a local Ollama model, or an API key for a hosted provider.
+1. **Database:** works out of the box with zero-config SQLite in WAL mode stored in `/app/data/pricecious.db`. You can optionally point `DATABASE_URL` at an external PostgreSQL database instead.
+2. **Browserless (optional for HTTP-only sites):** run a Browserless container (e.g. `ghcr.io/browserless/chromium`) reachable on port 3000 for JavaScript-rendered pages, screenshots and Vision AI fallback.
+3. **Vision model (optional):** a local Ollama vision model or an API key for OpenAI, Anthropic, Gemini or OpenRouter.
 
 **Setup**
 
-1. Fill in the Database URL and Browserless URL below and start the container. Database migrations run automatically on start.
-2. Open the WebUI, go to **Settings** and pick your AI provider, model and API key. AI, scraper, schedule and notification settings live in the Settings page, not in environment variables.
+1. Start the container with the default `/app/data` and `/app/screenshots` paths (SQLite migrations run automatically on start). The image supports `PUID`/`PGID` (defaults `99`/`100` for Unraid's `nobody:users`).
+2. Open the WebUI, go to **Settings** and pick your AI provider, model and API key. AI, scraper, schedule and notification settings live in the Settings page. Provider env vars are also supported as fallbacks when unset in Settings.
 3. Add products on the **Items** page.
 
-**Security:** Pricecious has no user authentication. Anyone who can reach it can change settings and trigger AI-backed checks. Keep it on your LAN or VPN, or put it behind a reverse proxy with authentication, and never port-forward it to the internet. Ideally run Browserless behind an egress firewall that blocks private addresses.</Overview>
+**Security:** optional built-in authentication is available via `PRICECIOUS_AUTH_PASSWORD`, `PRICECIOUS_API_KEY` or `PRICECIOUS_TRUSTED_AUTH_HEADER` (set `PRICECIOUS_SECRET_KEY` to encrypt stored secrets). Without auth configured, keep it on your LAN/VPN or behind an authenticating reverse proxy, and ideally run Browserless behind an egress firewall that blocks private addresses.</Overview>
   <Category>Tools:Utilities AI:</Category>
+  <ExtraSearchTerms>price tracker deals alerts shopping monitor scrape vision ai</ExtraSearchTerms>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/pricecious/pricecious.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/pricecious.png</Icon>
@@ -42,10 +44,15 @@
   <CPUset/>
   <DonateText/>
   <DonateLink/>
-  <Requires>PostgreSQL database
-Browserless (headless Chrome) container
-A vision model: local Ollama, or an API key for OpenAI, Anthropic, Gemini or OpenRouter</Requires>
+  <Requires>Optional: Browserless (headless Chrome CDP) for JS-rendered pages and Vision AI screenshots
+Optional: PostgreSQL database (SQLite WAL is the default)
+Optional: Ollama or hosted Vision AI API key</Requires>
   <Changes>
+### 2026-12-21
+- Updated for v0.4.x: added /app/data path, defaulted DATABASE_URL to zero-DB SQLite WAL, made Browserless optional for HTTP-only sites
+- Replaced outdated forecasting and auth notes with damped-trend forecasting, Product Groups/FX and built-in auth options
+- Added optional auth, secret key, public URL, concurrency, log format and PUID/PGID variables
+- Added ExtraSearchTerms
 ### 2026-11-22
 - Added the Browserless token, stealth, ad-blocking, headless and viewport options, and CORS origins
 - Documented that AI, scraper and schedule settings are configured in the WebUI
@@ -55,9 +62,10 @@ A vision model: local Ollama, or an API key for OpenAI, Anthropic, Gemini or Ope
 - Initial release
   </Changes>
   <Config Name="WebUI Port" Target="8000" Default="8000" Mode="tcp" Description="Port for the Pricecious web interface and API." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
-  <Config Name="Screenshots" Target="/app/screenshots" Default="/mnt/user/appdata/pricecious/screenshots" Mode="rw" Description="Screenshot history for every price check." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/pricecious/screenshots</Config>
-  <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="Required. PostgreSQL connection string, e.g. postgresql://pricecious:PASSWORD@192.168.1.10:5432/pricewatch" Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Browserless URL" Target="BROWSERLESS_URL" Default="ws://192.168.1.10:3000" Mode="" Description="Required. WebSocket URL of your Browserless container, or of any Chrome with remote debugging enabled. Replace the example IP with your server's IP." Type="Variable" Display="always" Required="true" Mask="false">ws://192.168.1.10:3000</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/pricecious/data" Mode="rw" Description="SQLite database (default) and persistent app data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/pricecious/data</Config>
+  <Config Name="Screenshots" Target="/app/screenshots" Default="/mnt/user/appdata/pricecious/screenshots" Mode="rw" Description="Screenshot history for browser and vision price checks." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/pricecious/screenshots</Config>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="sqlite+aiosqlite:///data/pricecious.db" Mode="" Description="Defaults to SQLite WAL under /app/data/pricecious.db. To use PostgreSQL instead, set e.g. postgresql://user:password@192.168.1.10:5432/pricewatch" Type="Variable" Display="always" Required="false" Mask="true">sqlite+aiosqlite:///data/pricecious.db</Config>
+  <Config Name="Browserless URL" Target="BROWSERLESS_URL" Default="ws://192.168.1.10:3000" Mode="" Description="Optional for HTTP-only structured-data sites; required for JS rendering and Vision AI screenshots. WebSocket URL of your Browserless container (or any Chrome CDP endpoint). Replace the example IP." Type="Variable" Display="always" Required="false" Mask="false">ws://192.168.1.10:3000</Config>
   <Config Name="Browserless Token" Target="BROWSERLESS_TOKEN" Default="" Mode="" Description="The TOKEN set on your Browserless container, if any." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="Browserless Stealth Mode" Target="BROWSERLESS_STEALTH" Default="false|true" Mode="" Description="Ask Browserless to use stealth mode, which helps on sites that block headless browsers." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Browserless Block Ads" Target="BROWSERLESS_BLOCK_ADS" Default="false|true" Mode="" Description="Ask Browserless to block ads while loading pages." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
@@ -65,6 +73,16 @@ A vision model: local Ollama, or an API key for OpenAI, Anthropic, Gemini or Ope
   <Config Name="Viewport Width" Target="BROWSERLESS_VIEWPORT_WIDTH" Default="" Mode="" Description="Browser viewport width in pixels, e.g. 1920. Leave empty for the default." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Viewport Height" Target="BROWSERLESS_VIEWPORT_HEIGHT" Default="" Mode="" Description="Browser viewport height in pixels, e.g. 1080. Leave empty for the default." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="CORS Origins" Target="CORS_ORIGINS" Default="" Mode="" Description="Extra trusted browser origins, comma separated, e.g. https://pricecious.example.com. Same-origin requests need no entry." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Public URL" Target="PRICECIOUS_PUBLIC_URL" Default="" Mode="" Description="External URL of this instance, e.g. https://pricecious.example.com (used for links in notifications and feeds)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Secret Key" Target="PRICECIOUS_SECRET_KEY" Default="" Mode="" Description="Long random string used to encrypt stored provider API keys and secrets." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Auth Password" Target="PRICECIOUS_AUTH_PASSWORD" Default="" Mode="" Description="Optional password to enable built-in login protection." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="API Key" Target="PRICECIOUS_API_KEY" Default="" Mode="" Description="Optional API key for authenticating automated/API requests." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Trusted Auth Header" Target="PRICECIOUS_TRUSTED_AUTH_HEADER" Default="" Mode="" Description="Optional reverse-proxy header (e.g. Remote-User) when authentication is handled by a proxy." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Max Concurrent Checks" Target="MAX_CONCURRENT_CHECKS" Default="5" Mode="" Description="Maximum number of product checks run in parallel (1-50)." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
+  <Config Name="Max Per-Domain Checks" Target="MAX_PER_DOMAIN_CHECKS" Default="2" Mode="" Description="Maximum concurrent checks against the same store domain (1-20)." Type="Variable" Display="advanced" Required="false" Mask="false">2</Config>
   <Config Name="Log Level" Target="LOG_LEVEL" Default="INFO|DEBUG|WARNING|ERROR" Mode="" Description="Application log level." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+  <Config Name="Log Format" Target="LOG_FORMAT" Default="text|json" Mode="" Description="Log output format." Type="Variable" Display="advanced" Required="false" Mask="false">text</Config>
   <Config Name="SQL Echo" Target="SQL_ECHO" Default="false|true" Mode="" Description="Log every SQL query (debugging only)." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for file ownership (Unraid nobody = 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for file ownership (Unraid users = 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 </Container>

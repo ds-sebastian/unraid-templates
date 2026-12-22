@@ -36,7 +36,7 @@ Docs: https://riddix.github.io/home-assistant-matter-hub/ · Connectivity guide:
   <WebUI>http://[IP]:[PORT:8482]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/home-assistant-matter-hub/home-assistant-matter-hub.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/icons/ha-matter-hub-icon.png</Icon>
-  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <ExtraParams/>
   <PostArgs></PostArgs>
   <CPUset/>
   <DonateText/>
@@ -44,6 +44,10 @@ Docs: https://riddix.github.io/home-assistant-matter-hub/ · Connectivity guide:
   <Requires>Home Assistant with a long-lived access token
 IPv6 enabled in Unraid and on your network</Requires>
   <Changes>
+### 2026-12-21
+- Removed --restart=unless-stopped so Unraid's Docker Autostart toggle controls startup consistently
+- Updated HAMH_HTTP_ALLOWED_HOSTS description to note comma-separated values (v2.1.1+)
+- Added HAMH_HTTP_IP_WHITELIST for reverse proxies that handle authentication
 ### 2026-11-22
 - Added web UI login (required for remote access since v2.1), allowed hosts, base path and mDNS options
 - Updated links, icon URL and troubleshooting
@@ -55,7 +59,8 @@ IPv6 enabled in Unraid and on your network</Requires>
   <Config Name="Web UI Username" Target="HAMH_HTTP_AUTH_USERNAME" Default="" Mode="" Description="Login for the web UI (no colons). Required for access from other devices since v2.1; set together with the password." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Web UI Password" Target="HAMH_HTTP_AUTH_PASSWORD" Default="" Mode="" Description="Password for the web UI. Set together with the username." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="WebUI Port" Target="HAMH_HTTP_PORT" Default="8482" Mode="" Description="Web interface port (host network). If you change it, update the WebUI link in Advanced View too." Type="Variable" Display="advanced" Required="false" Mask="false">8482</Config>
-  <Config Name="Allowed Hosts" Target="HAMH_HTTP_ALLOWED_HOSTS" Default="" Mode="" Description="Extra host name for the web UI, e.g. matter.example.com or *.example.com (one value). IP addresses, localhost and .local/.lan/.home.arpa/.internal names always work." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Allowed Hosts" Target="HAMH_HTTP_ALLOWED_HOSTS" Default="" Mode="" Description="Comma-separated extra host names for the web UI, e.g. matter.example.com,*.example.com. IP addresses, localhost and .local/.lan/.home.arpa/.internal names always work." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="IP Whitelist" Target="HAMH_HTTP_IP_WHITELIST" Default="" Mode="" Description="Comma-separated proxy or LAN IPs/CIDRs allowed without HAMH login (for reverse proxies that handle auth such as Authelia, Authentik or Cloudflare Access)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Base Path" Target="HAMH_HTTP_BASE_PATH" Default="/" Mode="" Description="URL path when served under a sub-path by a reverse proxy, e.g. /matter." Type="Variable" Display="advanced" Required="false" Mask="false">/</Config>
   <Config Name="mDNS Interface" Target="HAMH_MDNS_NETWORK_INTERFACE" Default="" Mode="" Description="Limit mDNS to your LAN interface (e.g. br0, eth0, bond0). Leave empty to use all interfaces." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Strip Global IPv6" Target="HAMH_MDNS_STRIP_GLOBAL_IPV6" Default="false|true" Mode="" Description="Do not advertise global IPv6 addresses over mDNS, so controllers use a locally reachable address." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>

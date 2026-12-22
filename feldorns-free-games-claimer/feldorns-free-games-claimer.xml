@@ -37,7 +37,7 @@ Store credentials and OTP keys are optional. They only enable automatic re-login
 Raw VNC: add a port mapping for 5900 and set VNC_PASSWORD if you want to use a VNC client.
 
 Multiple accounts: run one container per account, each with its own appdata folder and port pair. Full variable reference: https://github.com/feldorn/free-games-claimer/blob/main/docs/CONFIGURATION.md</Overview>
-  <Category>Tools:Utilities Other:</Category>
+  <Category>Tools:Utilities</Category>
   <ExtraSearchTerms>free games claimer fgc epic gog steam prime gaming luna amazon microsoft rewards feldorn vogler</ExtraSearchTerms>
   <WebUI>http://[IP]:[PORT:7080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/ds-sebastian/unraid-templates/main/feldorns-free-games-claimer/feldorns-free-games-claimer.xml</TemplateURL>
@@ -49,6 +49,10 @@ Multiple accounts: run one container per account, each with its own appdata fold
   <DonateLink/>
   <Requires/>
   <Changes>
+### 2026-12-21
+- Moved optional per-store credential fields to Advanced View so first-run setup stays concise
+- Added Joybuy options (JOYBUY_ACTIVE, JOYBUY_EMAIL, JOYBUY_PASSWORD) and AE_MISSIONS
+- Dropped redundant Other: category
 ### 2026-11-22
 - Initial release
   </Changes>
@@ -68,19 +72,19 @@ Multiple accounts: run one container per account, each with its own appdata fold
   <Config Name="Attach Screenshots" Target="NOTIFY_ATTACH_SCREENSHOTS" Default="1|0" Mode="" Description="Attach screenshots to notifications." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="Captcha Notify Priority" Target="CAPTCHA_NOTIFY_PRIORITY" Default="high|emergency|normal|moderate|low" Mode="" Description="Priority of captcha alerts." Type="Variable" Display="advanced" Required="false" Mask="false">high</Config>
   <Config Name="Public URL" Target="PUBLIC_URL" Default="" Mode="" Description="External panel URL used for deep links in notifications, e.g. http://192.168.1.10:7080 or https://fgc.example.com. Without it, captcha links point to localhost." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Default Email" Target="EMAIL" Default="" Mode="" Description="Fallback login email for every store. Optional: you can log in through the panel instead." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Default Password" Target="PASSWORD" Default="" Mode="" Description="Fallback password for every store." Type="Variable" Display="always" Required="false" Mask="true"/>
-  <Config Name="Epic Games Email" Target="EG_EMAIL" Default="" Mode="" Description="Overrides EMAIL for Epic Games." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Epic Games Password" Target="EG_PASSWORD" Default="" Mode="" Description="Overrides PASSWORD for Epic Games." Type="Variable" Display="always" Required="false" Mask="true"/>
-  <Config Name="Epic Games OTP Key" Target="EG_OTPKEY" Default="" Mode="" Description="TOTP secret for automatic 2FA (Epic &gt; Password &amp; Security &gt; third-party authenticator &gt; Manual Entry Key)." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Default Email" Target="EMAIL" Default="" Mode="" Description="Fallback login email for every store. Optional: you can log in through the panel instead." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Default Password" Target="PASSWORD" Default="" Mode="" Description="Fallback password for every store." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Epic Games Email" Target="EG_EMAIL" Default="" Mode="" Description="Overrides EMAIL for Epic Games." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Epic Games Password" Target="EG_PASSWORD" Default="" Mode="" Description="Overrides PASSWORD for Epic Games." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Epic Games OTP Key" Target="EG_OTPKEY" Default="" Mode="" Description="TOTP secret for automatic 2FA (Epic &gt; Password &amp; Security &gt; third-party authenticator &gt; Manual Entry Key)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Epic Games Parental PIN" Target="EG_PARENTALPIN" Default="" Mode="" Description="Parental control PIN, if set." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Epic Games Active" Target="EG_ACTIVE" Default="1|0" Mode="" Description="Claim Epic Games Store freebies." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="Epic Games Mobile" Target="EG_MOBILE" Default="true|false" Mode="" Description="Also claim Epic mobile games." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Epic Games Notify Only" Target="EG_NOTIFY_ONLY" Default="false|true" Mode="" Description="Only notify about free games, never click Get (for captcha-prone IPs)." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Epic Captcha Wait (minutes)" Target="EG_CAPTCHA_WAIT_MIN" Default="3" Mode="" Description="Minutes to wait for you to solve a captcha." Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
-  <Config Name="Prime Gaming Email" Target="PG_EMAIL" Default="" Mode="" Description="Amazon account for Prime Gaming / Luna." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Prime Gaming Password" Target="PG_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"/>
-  <Config Name="Prime Gaming OTP Key" Target="PG_OTPKEY" Default="" Mode="" Description="Amazon TOTP secret (Login &amp; security &gt; 2-step verification &gt; Add new app &gt; Can't scan)." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Prime Gaming Email" Target="PG_EMAIL" Default="" Mode="" Description="Amazon account for Prime Gaming / Luna." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Prime Gaming Password" Target="PG_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Prime Gaming OTP Key" Target="PG_OTPKEY" Default="" Mode="" Description="Amazon TOTP secret (Login &amp; security &gt; 2-step verification &gt; Add new app &gt; Can't scan)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Prime Gaming Active" Target="PG_ACTIVE" Default="1|0" Mode="" Description="Claim Prime Gaming / Luna games." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="Prime Gaming Redeem" Target="PG_REDEEM" Default="0|1" Mode="" Description="Redeem keys on external stores (experimental)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
   <Config Name="Prime Steam Auto-Redeem" Target="PG_STEAM_AUTOREDEEM" Default="0|1" Mode="" Description="Queue Steam keys from Prime for the next Steam run." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
@@ -88,20 +92,20 @@ Multiple accounts: run one container per account, each with its own appdata fold
   <Config Name="Prime Time Left (days)" Target="PG_TIMELEFT" Default="" Mode="" Description="Skip games with more than this many days left." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Prime Base URL" Target="PG_BASE_URL" Default="https://luna.amazon.com" Mode="" Description="Country-specific Luna domain." Type="Variable" Display="advanced" Required="false" Mask="false">https://luna.amazon.com</Config>
   <Config Name="Legacy Games Email" Target="LG_EMAIL" Default="" Mode="" Description="Email for Legacy Games redemptions (defaults to PG_EMAIL)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="GOG Email" Target="GOG_EMAIL" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="GOG Password" Target="GOG_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="GOG Email" Target="GOG_EMAIL" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="GOG Password" Target="GOG_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="GOG 2FA Backup Codes" Target="GOG_OTP_BACKUP_CODES" Default="" Mode="" Description="Comma-separated GOG backup codes, used one at a time (GOG uses email codes, no TOTP)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="GOG Active" Target="GOG_ACTIVE" Default="1|0" Mode="" Description="Claim GOG giveaways." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="GOG Keep Newsletter" Target="GOG_NEWSLETTER" Default="0|1" Mode="" Description="1 keeps the newsletter subscription GOG adds when claiming." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
-  <Config Name="Steam Email" Target="STEAM_EMAIL" Default="" Mode="" Description="Steam account. Steam Guard codes are entered through the embedded browser." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Steam Password" Target="STEAM_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Steam Email" Target="STEAM_EMAIL" Default="" Mode="" Description="Steam account. Steam Guard codes are entered through the embedded browser." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Steam Password" Target="STEAM_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Steam Active" Target="STEAM_ACTIVE" Default="1|0" Mode="" Description="Claim free-to-keep Steam promos." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="Steam Min Rating" Target="STEAM_MIN_RATING" Default="6" Mode="" Description="1-9 (6 = Mostly Positive)." Type="Variable" Display="advanced" Required="false" Mask="false">6</Config>
   <Config Name="Steam Min Price (USD)" Target="STEAM_MIN_PRICE" Default="10" Mode="" Description="Minimum original price." Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
   <Config Name="Steam Skip Unrated" Target="STEAM_SKIP_UNRATED" Default="true|false" Mode="" Description="Skip games without reviews." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Steam Points Shop Weekly" Target="STEAM_POINTS_SHOP_WEEKLY" Default="0|1" Mode="" Description="Claim the weekly free Points Shop item." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
-  <Config Name="Microsoft Email" Target="MS_EMAIL" Default="" Mode="" Description="Microsoft Rewards account." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Microsoft Password" Target="MS_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Microsoft Email" Target="MS_EMAIL" Default="" Mode="" Description="Microsoft Rewards account." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Microsoft Password" Target="MS_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Microsoft OTP Key" Target="MS_OTPKEY" Default="" Mode="" Description="Only for TOTP-app 2FA." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Microsoft Rewards Active" Target="MS_ACTIVE" Default="1|0" Mode="" Description="Desktop Bing searches and activity cards." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="Microsoft Rewards Mobile Active" Target="MS_MOBILE_ACTIVE" Default="1|0" Mode="" Description="Mobile Bing searches." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
@@ -123,6 +127,10 @@ Multiple accounts: run one container per account, each with its own appdata fold
   <Config Name="AliExpress Email" Target="AE_EMAIL" Default="" Mode="" Description="AliExpress coins (deprecated)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="AliExpress Password" Target="AE_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="AliExpress Active" Target="AE_ACTIVE" Default="0|1" Mode="" Description="Enable the deprecated AliExpress coin collector." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="AliExpress Missions" Target="AE_MISSIONS" Default="0|1" Mode="" Description="Also run AliExpress browse missions and quiz (deprecated)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Joybuy Email" Target="JOYBUY_EMAIL" Default="" Mode="" Description="Optional Joybuy account email." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Joybuy Password" Target="JOYBUY_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Joybuy Active" Target="JOYBUY_ACTIVE" Default="0|1" Mode="" Description="Enable the Joybuy points collector." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
   <Config Name="Quality Filter" Target="QUALITY_ENABLED" Default="false|true" Mode="" Description="Skip low-quality games using Steam ratings." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Quality Min Score" Target="QUALITY_MIN_SCORE" Default="5" Mode="" Description="0-10." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
   <Config Name="Quality Min Base Price" Target="QUALITY_MIN_BASE_PRICE" Default="2" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">2</Config>

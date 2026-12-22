@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>openbot</Name>
-  <Repository>ghcr.io/nightly-labs/openbot:latest</Repository>
-  <Registry>https://github.com/nightly-labs/openbot/pkgs/container/openbot</Registry>
+  <Repository>ghcr.io/openbot-hub/openbot:latest</Repository>
+  <Registry>https://github.com/openbot-hub/openbot/pkgs/container/openbot</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/nightly-labs/openbot/issues</Support>
+  <Support>https://github.com/openbot-hub/openbot/issues</Support>
   <Project>https://openbot.run</Project>
-  <ReadMe>https://github.com/nightly-labs/openbot/blob/main/docs/docker.md</ReadMe>
+  <ReadMe>https://github.com/openbot-hub/openbot/blob/main/docs/docker.md</ReadMe>
   <Overview>OpenBot runs your AI coding and computer-use agents (Claude Code, Codex, Gemini, OpenCode, Cursor, Grok and more) as an always-on self-hosted server. You use it from the OpenBot desktop app, the iPhone app or https://openbot.run/app with the same account. The container publishes no port: it only connects out (to openbot.run, your AI providers, and Signal/TURN relays for remote access).
 
 **Before the first start (required)**
@@ -17,7 +17,7 @@
 Run this in the Unraid terminal. It downloads the seccomp profile OpenBot needs for its Electron sandbox and gives the data folder to the image's user (uid 1000):
 
 `mkdir -p /mnt/user/appdata/openbot/data`
-`curl -fsSL -o /mnt/user/appdata/openbot/seccomp.json https://raw.githubusercontent.com/nightly-labs/openbot/main/docker/seccomp.json`
+`curl -fsSL -o /mnt/user/appdata/openbot/seccomp.json https://raw.githubusercontent.com/openbot-hub/openbot/main/docker/seccomp.json`
 `chown 1000:1000 /mnt/user/appdata/openbot/data`
 `chmod 700 /mnt/user/appdata/openbot/data`
 
@@ -38,7 +38,7 @@ Without the profile the container stops with "cannot make a user namespace". If 
 - Self-hosted account server: add a variable `OPENBOT_AUTH_API_URL` (HTTPS). Do not add it empty, because OpenBot rejects an empty URL.
 - Licence: PolyForm Noncommercial 1.0.0.
 
-Docker guide: https://github.com/nightly-labs/openbot/blob/main/docs/docker.md</Overview>
+Docker guide: https://github.com/openbot-hub/openbot/blob/main/docs/docker.md</Overview>
   <Category>AI: Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>ai agents claude code codex gemini opencode computer use self-hosted server</ExtraSearchTerms>
   <WebUI></WebUI>
@@ -52,6 +52,8 @@ Docker guide: https://github.com/nightly-labs/openbot/blob/main/docs/docker.md</
   <Requires>seccomp.json downloaded to /mnt/user/appdata/openbot/ and the data folder owned by 1000:1000 (see Overview)
 An openbot.run account</Requires>
   <Changes>
+### 2026-12-21
+- Updated repository, registry, support, ReadMe and seccomp.json URLs after upstream org rename from nightly-labs/openbot to openbot-hub/openbot
 ### 2026-11-22
 - Initial release
   </Changes>

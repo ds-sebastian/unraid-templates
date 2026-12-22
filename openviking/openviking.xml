@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/volcengine/OpenViking/issues</Support>
   <Project>https://github.com/volcengine/OpenViking</Project>
-  <ReadMe>https://github.com/volcengine/OpenViking/blob/main/docs/en/guides/03-deployment.md</ReadMe>
+  <ReadMe>https://github.com/volcengine/OpenViking/blob/main/docs/en/operate/deployment/self-hosted.md</ReadMe>
   <Overview>OpenViking is an open-source context database for AI agents by Volcengine. It stores memories, resources and skills in a file-system-like hierarchy (viking:// URIs) with tiered loading, semantic retrieval and automatic session memory. It is used by agents such as OpenClaw, Claude Code and Codex through its HTTP API, CLI, MCP server and SDKs.
 
 **What runs in the container**
@@ -37,6 +37,8 @@ Because the server listens on 0.0.0.0 inside Docker, `server.root_api_key` (or a
 
 **Upgrading from an older template** (config at /app/ov.conf, data at /app/data): stop the container, move `ov.conf` into the new config folder, and move the old data folder to `/mnt/user/appdata/openviking/data` (keeping workspace `./data`), or keep an absolute workspace path and map it with an extra Path. The old port 8020 console was replaced by Web Studio at `/studio` on port 1933.
 
+**Troubleshooting:** run `docker exec -it openviking openviking-server doctor` to validate `ov.conf`, model reachability and auth configuration.
+
 Docs: https://github.com/volcengine/OpenViking/tree/main/docs/en</Overview>
   <Category>AI: Tools:Utilities</Category>
   <ExtraSearchTerms>memory context database agents rag mcp vikingbot openclaw</ExtraSearchTerms>
@@ -50,6 +52,9 @@ Docs: https://github.com/volcengine/OpenViking/tree/main/docs/en</Overview>
   <DonateLink/>
   <Requires>An ov.conf with server.root_api_key plus an embedding model and a VLM (OpenAI-compatible, Ollama, Gemini, Volcengine and more)</Requires>
   <Changes>
+### 2026-12-21
+- Fixed broken ReadMe link to point to docs/en/operate/deployment/self-hosted.md
+- Added openviking-server doctor troubleshooting tip and OPENVIKING_GATEWAY_MANAGEMENT_KEY variable
 ### 2026-11-22
 - Moved config and data to the single /app/.openviking folder used by current images (see the upgrade note)
 - Removed the openviking-server post argument so the entrypoint's first-run handling, host binding and VikingBot start work again
@@ -68,5 +73,6 @@ Docs: https://github.com/volcengine/OpenViking/tree/main/docs/en</Overview>
   <Config Name="Server Host" Target="OPENVIKING_SERVER_HOST" Default="0.0.0.0" Mode="" Description="Bind address inside the container. Keep 0.0.0.0 for Docker port mapping." Type="Variable" Display="advanced" Required="false" Mask="false">0.0.0.0</Config>
   <Config Name="Server Port" Target="OPENVIKING_SERVER_PORT" Default="1933" Mode="" Description="Port inside the container. Overrides server.port in ov.conf; change the port mapping too if you change this." Type="Variable" Display="advanced" Required="false" Mask="false">1933</Config>
   <Config Name="Public Base URL" Target="OPENVIKING_PUBLIC_BASE_URL" Default="" Mode="" Description="Public HTTPS URL when exposed through a reverse proxy, e.g. https://ov.example.com (needed for OAuth and internet MCP clients)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Gateway Management Key" Target="OPENVIKING_GATEWAY_MANAGEMENT_KEY" Default="" Mode="" Description="Optional management key for the embedded OpenViking LLM Gateway when OPENVIKING_GATEWAY_ENABLED=true." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Startup Health Attempts" Target="OPENVIKING_HEALTH_MAX_ATTEMPTS" Default="120" Mode="" Description="Seconds the entrypoint waits for the server to become healthy before giving up." Type="Variable" Display="advanced" Required="false" Mask="false">120</Config>
 </Container>
